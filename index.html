@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="notification-box" class="notification hidden"></div>
+
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+
+  <div class="app-wrapper">
+
+
+    <header class="app-header">
+      <h1>My Task Manager</h1>
+      <button id="dark-mode-btn" class="btn-dark-toggle">Dark Mode</button>
+    </header>
+
+    <div class="counter-bar">
+      <span id="count-total">Total: 0</span>
+      <span id="count-pending">Pending: 0</span>
+      <span id="count-completed">Completed: 0</span>
+    </div>
+
+
+    <section class="add-task-section">
+      <form id="task-form">
+        <input type="text" id="task-input" placeholder="Enter task title..." />
+
+        <select id="category-select">
+          <option value="General">General</option>
+          <option value="Work">Work</option>
+          <option value="Personal">Personal</option>
+          <option value="School">School</option>
+          <option value="Health">Health</option>
+        </select>
+
+        <button type="submit" id="add-btn">Add Task</button>
+      </form>
+    </section>
+
+    <section class="filters-section">
+      <input type="text" id="search-input" placeholder="Search tasks..." />
+
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <select id="category-filter">
+        <option value="all">All Categories</option>
+        <option value="General">General</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="School">School</option>
+        <option value="Health">Health</option>
+      </select>
+    </section>
+
+    <section class="api-section">
+      <button id="fetch-btn">Fetch Categories from API</button>
+      <div id="api-status"></div>
+    </section>
+
+    <section class="task-list-section">
+      <ul id="task-list"></ul>
+      <p id="empty-message" class="empty-message hidden">No tasks yet. Add one above!</p>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
