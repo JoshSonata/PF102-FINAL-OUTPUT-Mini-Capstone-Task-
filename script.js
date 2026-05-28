@@ -13,7 +13,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function setupEventListeners() {
-  // Form submit - preventDefault (Tier 1 #7)
   document.getElementById("task-form").addEventListener("submit", function (event) {
     event.preventDefault();
     handleAddTask();
